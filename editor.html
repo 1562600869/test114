@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代码协作编辑器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="editor-page">
+    <div class="header">
+        <div class="header-left">
+            <h1>🚀 代码协作编辑器</h1>
+            <span class="session-id">会话: <strong id="current-session-id"></strong></span>
+        </div>
+        <div class="header-right">
+            <select id="language-select">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+            </select>
+            <button id="leave-btn">离开</button>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="editor-container">
+            <div class="editor-wrapper">
+                <div id="code-highlight" class="code-highlight"></div>
+                <textarea id="editor" spellcheck="false" placeholder="开始编写代码..."></textarea>
+            </div>
+            <div class="history-panel">
+                <h3>📜 历史记录</h3>
+                <div class="history-controls">
+                    <input type="range" id="history-slider" min="0" max="0" value="0" step="1">
+                    <span>版本: <strong id="current-version">0</strong></span>
+                    <button id="replay-btn">回放到此版本</button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </div>
+        <div class="sidebar">
+            <div class="user-panel">
+                <h3>👥 在线用户</h3>
+                <div id="user-list" class="user-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
